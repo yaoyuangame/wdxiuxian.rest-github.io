@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WeiD Xiuxian Games — Small Games, Built to Last</title>
+<meta name="description" content="WeiD Xiuxian Games makes focused casual games for mobile. Clear rules, honest progression, years of support.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F2F3F7;
+    --card:#FFFFFF;
+    --ink:#12141C;
+    --ink-2:#454B5C;
+    --muted:#8890A4;
+    --line:#E4E7EF;
+    --indigo:#5449E0;
+    --indigo-2:#7A72F0;
+    --coral:#FF6B4A;
+    --mint:#3FC9A5;
+    --amber:#F5B23E;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    background-image:
+      radial-gradient(1000px 700px at 8% -10%, rgba(84,73,224,.10), transparent 60%),
+      radial-gradient(900px 640px at 96% 4%, rgba(255,107,74,.08), transparent 58%),
+      radial-gradient(800px 600px at 50% 108%, rgba(63,201,165,.07), transparent 60%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-size:16px;font-weight:400;line-height:1.72;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  h1,h2,h3,.disp{font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:-.032em;line-height:1.1}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:60;padding:14px 0}
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;height:62px;gap:22px;
+    padding:0 12px 0 18px;
+    background:rgba(255,255,255,.78);backdrop-filter:blur(18px) saturate(150%);
+    border:1px solid rgba(255,255,255,.9);border-radius:18px;
+    box-shadow:0 6px 24px rgba(18,20,28,.06);
+  }
+  .brand{display:flex;align-items:center;gap:11px}
+  .mark{
+    width:32px;height:32px;border-radius:10px;flex:none;
+    background:linear-gradient(140deg,var(--indigo),var(--indigo-2) 55%,var(--coral));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 4px 12px rgba(84,73,224,.30);
+  }
+  .brand .nm{font-family:'Manrope',sans-serif;font-weight:800;font-size:1rem;letter-spacing:-.02em}
+  .nav ul{display:flex;gap:6px;list-style:none}
+  .nav ul a{
+    font-size:.85rem;font-weight:500;color:var(--ink-2);padding:8px 14px;border-radius:9px;
+    transition:background .18s ease,color .18s ease;
+  }
+  .nav ul a:hover{background:#F1F2F7;color:var(--ink)}
+  .nav .cta{
+    font-size:.85rem;font-weight:600;color:#fff;padding:10px 20px;border-radius:11px;
+    background:linear-gradient(135deg,var(--indigo),var(--indigo-2));
+    box-shadow:0 4px 14px rgba(84,73,224,.32);
+    transition:transform .16s ease,box-shadow .16s ease;white-space:nowrap;
+  }
+  .nav .cta:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(84,73,224,.42)}
+
+  /* ---------- bento ---------- */
+  .bento{padding:36px 0 20px}
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  .tile{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    padding:30px 28px;position:relative;overflow:hidden;
+    box-shadow:0 2px 10px rgba(18,20,28,.04);
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .tile:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(18,20,28,.09)}
+  .tile.hero{grid-column:span 4;grid-row:span 2;padding:44px 40px}
+  .tile.orb{grid-column:span 2;display:grid;place-items:center;min-height:190px;
+    background:linear-gradient(150deg,#1B1D2B,#2A2D42 60%,#1B1D2B);border-color:transparent}
+  .tile.stat{grid-column:span 2;display:flex;flex-direction:column;justify-content:center}
+  .tile.wide{grid-column:span 3}
+  .tile.third{grid-column:span 2}
+
+  .eyebrow{
+    display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--indigo);background:rgba(84,73,224,.09);border-radius:8px;
+    padding:7px 13px;margin-bottom:26px;
+  }
+  .hero h1{font-size:clamp(2.1rem,4.4vw,3.5rem);max-width:16ch;margin-bottom:20px}
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg,var(--indigo),var(--coral));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{font-size:1.02rem;color:var(--ink-2);max-width:48ch;margin-bottom:32px;font-weight:300}
+  .btns{display:flex;gap:11px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;font-size:.86rem;font-weight:600;padding:13px 24px;border-radius:12px;
+    transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
+  }
+  .btn-primary{background:var(--ink);color:#fff;box-shadow:0 4px 14px rgba(18,20,28,.20)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(18,20,28,.28)}
+  .btn-soft{background:#F1F2F7;color:var(--ink);border:1px solid var(--line)}
+  .btn-soft:hover{transform:translateY(-2px);background:#E9EBF2}
+
+  /* orb visual */
+  .orb-core{
+    width:120px;height:120px;border-radius:50%;
+    background:conic-gradient(from 210deg,var(--indigo),var(--indigo-2),var(--mint),var(--amber),var(--coral),var(--indigo));
+    filter:blur(2px);
+    box-shadow:0 0 70px rgba(84,73,224,.55), inset 0 0 40px rgba(255,255,255,.2);
+    animation:spin 18s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .orb-label{
+    position:absolute;bottom:18px;left:0;right:0;text-align:center;
+    font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55);
+  }
+
+  .stat .n{font-family:'Manrope',sans-serif;font-weight:800;font-size:2.2rem;line-height:1;margin-bottom:8px;letter-spacing:-.04em}
+  .stat .n.indigo{color:var(--indigo)}
+  .stat .n.coral{color:var(--coral)}
+  .stat .n.mint{color:var(--mint)}
+  .stat .k{font-size:.76rem;font-weight:500;color:var(--muted)}
+
+  .tile .ico{
+    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    font-family:'Manrope',sans-serif;font-weight:800;font-size:.92rem;color:#fff;
+    margin-bottom:20px;
+  }
+  .tile:nth-child(1) .ico{background:linear-gradient(135deg,var(--indigo),var(--indigo-2))}
+  .tile.wide .ico{background:linear-gradient(135deg,var(--coral),var(--amber))}
+  .tile h3{font-size:1.12rem;margin-bottom:10px}
+  .tile p{font-size:.92rem;color:var(--ink-2);font-weight:300}
+
+  /* section heads */
+  section{padding:56px 0 0}
+  .shead{max-width:56ch;margin-bottom:26px}
+  .shead .tag{
+    display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--coral);margin-bottom:14px;
+  }
+  .shead h2{font-size:clamp(1.6rem,3.2vw,2.4rem);margin-bottom:14px}
+  .shead p{color:var(--ink-2);font-weight:300}
+
+  /* flagship */
+  .flag{display:grid;grid-template-columns:1.1fr .9fr;gap:0;border-radius:24px;overflow:hidden;
+    background:var(--card);border:1px solid var(--line);box-shadow:0 6px 24px rgba(18,20,28,.07)}
+  .flag .txt{padding:44px 38px}
+  .flag .txt .tag{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);display:block;margin-bottom:16px}
+  .flag .txt h2{font-size:clamp(1.5rem,2.9vw,2.1rem);margin-bottom:18px}
+  .flag .txt p{font-size:.95rem;color:var(--ink-2);font-weight:300;margin-bottom:13px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+  .tagp{font-size:.72rem;font-weight:600;color:var(--ink-2);background:#F1F2F7;border:1px solid var(--line);border-radius:9px;padding:6px 12px}
+  .flag .art{
+    position:relative;display:grid;place-items:center;min-height:380px;
+    background:linear-gradient(160deg,#1B1D2B,#2A2D42 55%,#1B1D2B);
+  }
+  .flag .art .glow{
+    position:absolute;width:250px;height:250px;border-radius:50%;
+    background:conic-gradient(from 40deg,var(--indigo),var(--mint),var(--amber),var(--coral),var(--indigo));
+    filter:blur(60px);opacity:.75;
+  }
+  .flag .art .badge{
+    position:relative;z-index:2;width:104px;height:104px;border-radius:28px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);
+    backdrop-filter:blur(12px);display:grid;place-items:center;
+    font-family:'Manrope',sans-serif;font-weight:800;font-size:2rem;color:#fff;
+    box-shadow:0 12px 40px rgba(0,0,0,.35);
+  }
+
+  /* principles */
+  .pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .pcard{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 26px;
+    box-shadow:0 2px 10px rgba(18,20,28,.04);transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .pcard:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(18,20,28,.08)}
+  .pcard .num{
+    display:inline-block;font-family:'Manrope',sans-serif;font-weight:800;font-size:.74rem;
+    color:var(--indigo);background:rgba(84,73,224,.09);border-radius:7px;padding:5px 10px;margin-bottom:16px;
+  }
+  .pcard h3{font-size:1.04rem;margin-bottom:9px}
+  .pcard p{font-size:.9rem;color:var(--ink-2);font-weight:300}
+
+  /* contact */
+  .contact{
+    border-radius:24px;padding:44px 40px;margin-top:56px;
+    background:linear-gradient(150deg,#141622,#1E2130 55%,#141622);
+    color:#E8EAF2;position:relative;overflow:hidden;
+    display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;
+    box-shadow:0 18px 46px rgba(18,20,28,.24);
+  }
+  .contact:before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;
+    background:radial-gradient(420px 300px at 6% 0%, rgba(84,73,224,.42), transparent 62%),
+               radial-gradient(420px 320px at 94% 100%, rgba(255,107,74,.34), transparent 62%);
+  }
+  .contact > *{position:relative;z-index:2}
+  .contact h2{font-size:clamp(1.6rem,3.2vw,2.3rem);margin-bottom:14px;color:#fff}
+  .contact p{color:#A6ACC0;font-weight:300}
+  .cbox{display:flex;flex-direction:column;gap:11px}
+  .citem{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);
+    border-radius:14px;padding:16px 20px;backdrop-filter:blur(10px);
+  }
+  .citem small{display:block;font-size:.68rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#7F87A0;margin-bottom:6px}
+  .citem a{font-family:'Manrope',sans-serif;font-weight:700;font-size:.95rem;word-break:break-all;
+    background:linear-gradient(100deg,#A9A2FF,#FFB3A0);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* footer */
+  footer{padding:34px 0 48px}
+  footer .frow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center;
+    border-top:1px solid var(--line);padding-top:26px}
+  footer .cp{font-size:.82rem;color:var(--muted)}
+  footer nav{display:flex;gap:24px}
+  footer nav a{font-size:.82rem;font-weight:500;color:var(--ink-2)}
+  footer nav a:hover{color:var(--indigo)}
+
+  @media(max-width:960px){
+    .nav ul{display:none}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .tile.hero{grid-column:span 2;grid-row:auto;padding:32px 26px}
+    .tile.orb{grid-column:span 2;min-height:160px}
+    .tile.stat{grid-column:span 1}
+    .tile.wide{grid-column:span 2}
+    .tile.third{grid-column:span 2}
+    .flag{grid-template-columns:1fr}
+    .flag .txt{padding:30px 24px}
+    .flag .art{order:-1;min-height:280px}
+    .pgrid{grid-template-columns:1fr}
+    .contact{grid-template-columns:1fr;gap:30px;padding:32px 24px}
+    section{padding:42px 0 0}
+  }
+  @media(max-width:520px){
+    .grid{grid-template-columns:1fr}
+    .tile.hero,.tile.orb,.tile.stat,.tile.wide,.tile.third{grid-column:span 1}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="/"><span class="mark"></span><span class="nm">WeiD Xiuxian Games</span></a>
+      <ul>
+        <li><a href="#studio">Studio</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#rules">Rules</a></li>
+      </ul>
+      <a class="cta" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<div class="bento">
+  <div class="wrap">
+    <div class="grid">
+
+      <div class="tile hero">
+        <span class="eyebrow">Independent Mobile Studio</span>
+        <h1>Small games,<br>built to <em>last</em>.</h1>
+        <p class="lead">
+          WeiD Xiuxian Games makes focused casual games for phones. One clear idea per title,
+          no timers that punish you, and years of support after the store page goes quiet.
+        </p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#work">See the work</a>
+          <a class="btn btn-soft" href="#contact">Write to us</a>
+        </div>
+      </div>
+
+      <div class="tile orb">
+        <div class="orb-core"></div>
+        <span class="orb-label">Studio · Est. 2019</span>
+      </div>
+
+      <div class="tile stat">
+        <div class="n indigo">2019</div>
+        <div class="k">Founded</div>
+      </div>
+
+      <div class="tile stat">
+        <div class="n coral">24</div>
+        <div class="k">Titles shipped</div>
+      </div>
+
+      <div class="tile stat">
+        <div class="n mint">38M</div>
+        <div class="k">Installs</div>
+      </div>
+
+      <div class="tile stat">
+        <div class="n indigo">0</div>
+        <div class="k">Forced waits</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<section id="studio">
+  <div class="wrap">
+    <div class="shead">
+      <span class="tag">The Studio</span>
+      <h2>We remove until it feels obvious.</h2>
+      <p>
+        Most studios start with a feature list and negotiate downward. We start with the smallest
+        version that could work, and only add when playtesting proves the game is worse without it.
+      </p>
+    </div>
+    <div class="grid">
+      <div class="tile wide">
+        <div class="ico">01</div>
+        <h3>One idea per title</h3>
+        <p>A game should be explainable in a sentence. If the pitch needs a diagram, the design is not finished yet — it is still being argued about.</p>
+      </div>
+      <div class="tile wide">
+        <div class="ico">02</div>
+        <h3>Tested where it hurts</h3>
+        <p>Low-end Android hardware, weak networks, interrupted sessions. If the frame rate drops there, the build does not go out.</p>
+      </div>
+      <div class="tile third">
+        <div class="ico">03</div>
+        <h3>Kept, not shelved</h3>
+        <p>A title from 2020 still gets compatibility work. Release is the start of upkeep.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="shead">
+      <span class="tag">Flagship</span>
+      <h2>A puzzle with no clock.</h2>
+    </div>
+    <div class="flag">
+      <div class="txt">
+        <span class="tag">Primary Release</span>
+        <h2>WeiD — a deduction puzzle that respects your time.</h2>
+        <p>
+          Hand-authored boards, no timer, no fail state, and no resource that drains while you
+          think about the next move. Each board introduces one idea, then asks you to combine it
+          with everything the game has already taught.
+        </p>
+        <p>
+          Hints are free and unlimited. Progress is written on every move, and the whole game runs
+          offline — on a plane, in a lift, or on a train that lost signal an hour ago.
+        </p>
+        <div class="tags">
+          <span class="tagp">Puzzle</span>
+          <span class="tagp">Offline</span>
+          <span class="tagp">No Fail State</span>
+          <span class="tagp">Free to Start</span>
+        </div>
+      </div>
+      <div class="art">
+        <div class="glow"></div>
+        <div class="badge">W</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <div class="shead">
+      <span class="tag">Rules</span>
+      <h2>Four we do not break.</h2>
+    </div>
+    <div class="pgrid">
+      <div class="pcard">
+        <span class="num">01</span>
+        <h3>No manufactured waiting</h3>
+        <p>Energy bars and cooldowns are not added to games that do not need them. Difficulty belongs in the puzzle, never in the shop.</p>
+      </div>
+      <div class="pcard">
+        <span class="num">02</span>
+        <h3>Price before the tap</h3>
+        <p>Anything purchasable is priced and described before you commit. No invented scarcity, no recurring “limited” offers.</p>
+      </div>
+      <div class="pcard">
+        <span class="num">03</span>
+        <h3>Minimal collection</h3>
+        <p>We gather only what is required to run and improve the game, stated plainly in our <a href="/privacy/" style="color:var(--indigo);text-decoration:underline">privacy policy</a>.</p>
+      </div>
+      <div class="pcard">
+        <span class="num">04</span>
+        <h3>Fix before feature</h3>
+        <p>A known crash is repaired before new content begins. A broken build is not a roadmap item — it is a broken product.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap" id="contact">
+  <div class="contact">
+    <div>
+      <h2>Write to the studio</h2>
+      <p>
+        Publishers, partners and players reach the same inbox, and it is read by the people who
+        build the games. Enquiries are answered in the order they arrive.
+      </p>
+    </div>
+    <div class="cbox">
+      <div class="citem">
+        <small>General &amp; Player Support</small>
+        <a href="mailto:hammsster04@gmail.com">hammsster04@gmail.com</a>
+      </div>
+      <div class="citem">
+        <small>Business &amp; Publishing</small>
+        <a href="mailto:hammsster04@gmail.com">hammsster04@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="frow">
+      <div class="cp">© 2026 WeiD Xiuxian Games. All rights reserved.</div>
+      <nav>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
